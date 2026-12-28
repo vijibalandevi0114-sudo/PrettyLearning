@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Session — PrettyLearning</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+<div class="bg-scatter"></div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="petal-mark">🌸</span>
+      <span><span class="brand-pretty">Pretty</span><span class="brand-learning">Learning</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="tutors.html">Tutors</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="booking.html" class="active btn btn-primary" style="padding:9px 18px;">Book a Session</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section style="padding-bottom:20px;">
+      <div class="section-head">
+        <p class="eyebrow">🌷 Last step</p>
+        <h2>Book your session</h2>
+        <p>Pick a tutor, choose what you want to learn and which language it should be taught
+          in — the price updates as you go.</p>
+      </div>
+
+      <form class="form-card" id="bookingForm">
+        <div class="field">
+          <label for="learnerName">Your name</label>
+          <input type="text" id="learnerName" placeholder="e.g. Ananya">
+        </div>
+
+        <div class="field">
+          <label for="tutorSelect">Choose your tutor</label>
+          <select id="tutorSelect" required></select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="learnLang">Language to learn</label>
+            <select id="learnLang" required></select>
+          </div>
+          <div class="field">
+            <label for="nativeLang">Your native / preferred language</label>
+            <select id="nativeLang" required></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sessionsSelect">Number of sessions</label>
+          <select id="sessionsSelect">
+            <option value="1">1 session</option>
+            <option value="5">5 sessions (weekly bundle)</option>
+            <option value="10">10 sessions (monthly bundle)</option>
+            <option value="20">20 sessions (exam-prep bundle)</option>
+          </select>
+        </div>
+
+        <div class="summary-box">
+          <div class="line"><span>Tutor</span><strong id="sumTutor">—</strong></div>
+          <div class="line"><span>Learning</span><strong id="sumLearn">—</strong></div>
+          <div class="line"><span>Taught in</span><strong id="sumNative">—</strong></div>
+          <div class="line"><span>Price per session</span><strong id="sumPerSession">—</strong></div>
+          <div class="line total"><span>Total</span><strong id="sumTotal">₹0</strong></div>
+        </div>
+
+        <p id="payError" style="color:#C24545; font-size:.85rem; margin-bottom:12px; min-height:1em;"></p>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submitBooking" disabled>
+          Confirm Booking 🌸
+        </button>
+        <p style="font-size:.78rem; color:var(--ink-soft); text-align:center; margin-top:10px;">
+          🔒 Payments are handled securely by Razorpay. You'll be asked to complete payment
+          before your booking is confirmed.
+        </p>
+      </form>
+    </section>
+
+    <div class="petal-path">
+      <span class="flower">🌱</span><span class="dot"></span>
+      <span class="flower">🌷</span><span class="dot"></span>
+      <span class="flower">🌸</span>
+    </div>
+
+    <section style="padding-top:0;">
+      <div class="section-head">
+        <p class="eyebrow">Still deciding?</p>
+        <h2>Compare tutors or plans first</h2>
+      </div>
+      <div class="button-row">
+        <a href="tutors.html" class="btn btn-secondary">← Back to Tutors</a>
+        <a href="pricing.html" class="btn btn-secondary">← Back to Pricing</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>🌸 PrettyLearning</h4>
+        <p style="color:#CBB8CB; font-size:.9rem; max-width:34ch;">A little garden of AI tutors
+          teaching real languages, in your language, for ₹30–₹50 a session.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="tutors.html">Tutors</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="booking.html">Book a Session</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">🌼 PrettyLearning — grown with care. All sessions ₹30–₹50.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

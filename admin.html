@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — PrettyLearning</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  table{ width:100%; border-collapse:collapse; background:var(--white); border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-soft); margin-bottom:34px; }
+  th, td{ padding:10px 12px; font-size:.85rem; text-align:left; border-bottom:1px solid #F1E7D8; }
+  th{ background:var(--cream); font-family:'Nunito',sans-serif; font-weight:800; color:var(--ink); }
+  tr:last-child td{ border-bottom:none; }
+  .table-wrap{ overflow-x:auto; }
+</style>
+</head>
+<body>
+<div class="bg-scatter"></div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="petal-mark">🌸</span>
+      <span><span class="brand-pretty">Pretty</span><span class="brand-learning">Learning</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="tutors.html">Tutors</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section style="padding-bottom:20px;">
+      <div class="section-head">
+        <p class="eyebrow">🔒 Staff only</p>
+        <h2>Admin dashboard</h2>
+        <p>Enter your admin token (set as <code>ADMIN_TOKEN</code> in the backend's
+          <code>.env</code>) to view bookings and messages.</p>
+      </div>
+
+      <form class="form-card" id="tokenForm" style="max-width:480px;">
+        <div class="field">
+          <label for="adminToken">Admin token</label>
+          <input type="password" id="adminToken" placeholder="Paste your ADMIN_TOKEN">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Unlock Dashboard 🔑</button>
+        <p id="adminError" style="color:#C24545; font-size:.85rem; margin-top:10px; min-height:1em;"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" style="display:none; padding-top:0;">
+      <div class="section-head">
+        <p class="eyebrow">Bookings</p>
+        <h2 id="bookingsCount">Paid sessions</h2>
+      </div>
+      <div class="table-wrap">
+        <table id="bookingsTable">
+          <thead>
+            <tr><th>When</th><th>Learner</th><th>Tutor</th><th>Learning</th><th>Taught in</th><th>Sessions</th><th>Total</th><th>Payment ID</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="section-head">
+        <p class="eyebrow">Contact messages</p>
+        <h2 id="contactsCount">Inbox</h2>
+      </div>
+      <div class="table-wrap">
+        <table id="contactsTable">
+          <thead>
+            <tr><th>When</th><th>Name</th><th>Email</th><th>Topic</th><th>Message</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">🌼 PrettyLearning admin — keep your token private.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.getElementById('tokenForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const token = document.getElementById('adminToken').value.trim();
+  const errEl = document.getElementById('adminError');
+  errEl.textContent = '';
+  if(!token) return;
+
+  try{
+    const [bookingsRes, contactsRes] = await Promise.all([
+      fetch(`${API_BASE}/api/bookings`, { headers: { 'x-admin-token': token } }),
+      fetch(`${API_BASE}/api/contacts`, { headers: { 'x-admin-token': token } })
+    ]);
+    if(bookingsRes.status === 401 || contactsRes.status === 401){
+      errEl.textContent = 'Incorrect token.';
+      return;
+    }
+    if(!bookingsRes.ok || !contactsRes.ok) throw new Error('fetch failed');
+
+    const bookings = await bookingsRes.json();
+    const contacts = await contactsRes.json();
+
+    document.getElementById('bookingsCount').textContent = `Paid sessions (${bookings.length})`;
+    document.getElementById('contactsCount').textContent = `Inbox (${contacts.length})`;
+
+    document.querySelector('#bookingsTable tbody').innerHTML = bookings.map(b => `
+      <tr>
+        <td>${new Date(b.paid_at).toLocaleString()}</td>
+        <td>${b.name || ''}</td>
+        <td>${b.tutor || ''} (${b.role || ''})</td>
+        <td>${b.learn || ''}</td>
+        <td>${b.native || ''}</td>
+        <td>${b.sessions || ''}</td>
+        <td>₹${b.total || ''}</td>
+        <td>${b.payment_id || ''}</td>
+      </tr>`).join('') || '<tr><td colspan="8">No bookings yet.</td></tr>';
+
+    document.querySelector('#contactsTable tbody').innerHTML = contacts.map(c => `
+      <tr>
+        <td>${new Date(c.received_at).toLocaleString()}</td>
+        <td>${c.name || ''}</td>
+        <td>${c.email || ''}</td>
+        <td>${c.topic || ''}</td>
+        <td>${c.message || ''}</td>
+      </tr>`).join('') || '<tr><td colspan="5">No messages yet.</td></tr>';
+
+    document.getElementById('dashboard').style.display = 'block';
+  }catch(err){
+    errEl.textContent = 'Could not reach the backend. Make sure it is running and API_BASE in script.js is correct.';
+  }
+});
+</script>
+</body>
+</html>

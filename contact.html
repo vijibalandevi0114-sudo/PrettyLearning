@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — PrettyLearning</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-scatter"></div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="petal-mark">🌸</span>
+      <span><span class="brand-pretty">Pretty</span><span class="brand-learning">Learning</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="tutors.html">Tutors</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="booking.html" class="btn btn-primary" style="padding:9px 18px;">Book a Session</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section style="padding-bottom:20px;">
+      <div class="section-head">
+        <p class="eyebrow">🌷 Say hello</p>
+        <h2>Get in touch</h2>
+        <p>Questions about a tutor, a plan, or anything else in the garden — send a note and
+          we'll bloom back with an answer.</p>
+      </div>
+
+      <form class="form-card" id="contactForm">
+        <div class="field">
+          <label for="contactName">Your name</label>
+          <input type="text" id="contactName" placeholder="e.g. Rohan" required>
+        </div>
+        <div class="field">
+          <label for="contactEmail">Email address</label>
+          <input type="email" id="contactEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="contactTopic">What's this about?</label>
+          <select id="contactTopic">
+            <option>Choosing a tutor</option>
+            <option>Pricing &amp; bundles</option>
+            <option>Technical help</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" rows="4" placeholder="Tell us a little more..."></textarea>
+        </div>
+        <p id="contactError" style="color:#C24545; font-size:.85rem; margin-bottom:12px; min-height:1em;"></p>
+        <button type="submit" class="btn btn-primary btn-block">Send Message 🌸</button>
+      </form>
+    </section>
+
+    <div class="petal-path">
+      <span class="flower">🌱</span><span class="dot"></span>
+      <span class="flower">🌷</span><span class="dot"></span>
+      <span class="flower">🌸</span>
+    </div>
+
+    <section style="padding-top:0;">
+      <div class="section-head">
+        <p class="eyebrow">Prefer to explore instead?</p>
+        <h2>Jump back into the garden</h2>
+      </div>
+      <div class="button-row">
+        <a href="tutors.html" class="btn btn-secondary">Meet Our Tutors →</a>
+        <a href="pricing.html" class="btn btn-secondary">See Pricing →</a>
+        <a href="about.html" class="btn btn-secondary">About Us →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>🌸 PrettyLearning</h4>
+        <p style="color:#CBB8CB; font-size:.9rem; max-width:34ch;">A little garden of AI tutors
+          teaching real languages, in your language, for ₹30–₹50 a session.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="tutors.html">Tutors</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="booking.html">Book a Session</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">🌼 PrettyLearning — grown with care. All sessions ₹30–₹50.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
