@@ -31,10 +31,17 @@
     <section>
       <div class="confirm-box">
         <div class="stamp">🌸</div>
-        <h2>You're all set!</h2>
-        <p style="color:var(--ink-soft); margin-top:10px;">Here's what we've noted in the garden
-          book:</p>
+        <h2 id="confTitle">You're all set!</h2>
+        <p style="color:var(--ink-soft); margin-top:10px;"><span id="confLead">Here's what we've noted in the garden
+          book:</span></p>
         <div class="summary-box" id="confirmDetails" style="text-align:left;"></div>
+        <div id="payBox" style="display:none; margin-top:22px; text-align:center;">
+          <p style="color:var(--ink-soft);">Final step: pay <strong>₹50 per session</strong> to lock in your booking.
+            Booking more than one session? Tap the button once for each session.</p>
+          <form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UHR8mqPnWKlKHC" async> </script></form>
+          <p style="margin-top:14px;">After paying, send us your details:</p>
+          <a id="waBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Send details on WhatsApp 💬</a>
+        </div>
         <div class="button-row">
           <a href="index.html" class="btn btn-secondary">← Back to Home</a>
           <a href="tutors.html" class="btn btn-primary">Book Another Session 🌷</a>
@@ -51,7 +58,7 @@
       <div>
         <h4>🌸 PrettyLearning</h4>
         <p style="color:#CBB8CB; font-size:.9rem; max-width:34ch;">A little garden of AI tutors
-          teaching real languages, in your language, for ₹30–₹50 a session.</p>
+          teaching real languages, in your language, for ₹50 a session.</p>
       </div>
       <div>
         <h4>Explore</h4>
@@ -65,10 +72,28 @@
         <a href="contact.html">Contact</a>
       </div>
     </div>
-    <div class="footer-bottom">🌼 PrettyLearning — grown with care. All sessions ₹30–₹50.</div>
+    <div class="footer-bottom">🌼 PrettyLearning — grown with care. All sessions ₹50.</div>
   </div>
 </footer>
 
 <script src="script.js"></script>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  if (p.get('type') === 'contact' || !p.get('tutor')) return;
+  document.getElementById('confTitle').textContent = 'Almost done!';
+  document.getElementById('confLead').textContent = "Here is your booking. Pay below to confirm it:";
+  document.getElementById('payBox').style.display = 'block';
+  var msg = 'Hi PrettyLearning! I just paid for a session.\n' +
+    'Name: ' + (p.get('name') || '') + '\n' +
+    'Tutor: ' + (p.get('tutor') || '') + '\n' +
+    'Learning: ' + (p.get('learn') || '') + '\n' +
+    'Taught in: ' + (p.get('native') || '') + '\n' +
+    'Sessions: ' + (p.get('sessions') || '1') + '\n' +
+    'Total: Rs ' + (p.get('total') || '') + '\n' +
+    'Preferred time: ';
+  document.getElementById('waBtn').href = 'https://wa.me/919445338201?text=' + encodeURIComponent(msg);
+})();
+</script>
 </body>
 </html>
