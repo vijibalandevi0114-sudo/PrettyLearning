@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Confirmed — PrettyLearning</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-scatter"></div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="petal-mark">🌸</span>
+      <span><span class="brand-pretty">Pretty</span><span class="brand-learning">Learning</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="tutors.html">Tutors</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="booking.html" class="btn btn-primary" style="padding:9px 18px;">Book a Session</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section>
+      <div class="confirm-box">
+        <div class="stamp">🌸</div>
+        <h2 id="confTitle">You're all set!</h2>
+        <p style="color:var(--ink-soft); margin-top:10px;"><span id="confLead">Here's what we've noted in the garden
+          book:</span></p>
+        <div class="summary-box" id="confirmDetails" style="text-align:left;"></div>
+        <div id="payBox" style="display:none; margin-top:22px; text-align:center;">
+          <p style="color:var(--ink-soft);">Final step: pay <strong id="payTotal"></strong> for
+            <strong id="payCount"></strong> to lock in your booking.</p>
+          <form id="rzpForm"></form>
+          <p id="payMissing" style="display:none; color:var(--ink-soft);">Online payment for this bundle is being set up.
+            Send us your details on WhatsApp and we will share a payment link.</p>
+          <p style="margin-top:14px;">After paying, send us your details:</p>
+          <a id="waBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Send details on WhatsApp 💬</a>
+        </div>
+        <div class="button-row">
+          <a href="index.html" class="btn btn-secondary">← Back to Home</a>
+          <a href="tutors.html" class="btn btn-primary">Book Another Session 🌷</a>
+          <a href="pricing.html" class="btn btn-yellow">Explore Pricing</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>🌸 PrettyLearning</h4>
+        <p style="color:#CBB8CB; font-size:.9rem; max-width:34ch;">A little garden of AI tutors
+          teaching real languages, in your language, for ₹50 a session.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="tutors.html">Tutors</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="booking.html">Book a Session</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">🌼 PrettyLearning — grown with care. All sessions ₹50.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+(function(){
+  /* Razorpay Payment Button IDs, one per bundle size.
+     Make each button in Razorpay with the matching amount, then paste its ID (starts with pl_) here. */
+  var BUTTONS = {
+    1:  'pl_UHR8mqPnWKlKHC',  // 1 session  = Rs 50
+    5:  'pl_UHRqDiCYWrGg2z',                 // 5 sessions = Rs 250
+    10: 'pl_UHRrxGbCkTw9nL',                 // 10 sessions = Rs 500
+    20: 'pl_UHRtta7dLDtHXV'                  // 20 sessions = Rs 1000
+  };
+  var p = new URLSearchParams(location.search);
+  if (p.get('type') === 'contact' || !p.get('tutor')) return;
+  var n = parseInt(p.get('sessions') || '1', 10);
+  var total = p.get('total') || (50 * n);
+  document.getElementById('confTitle').textContent = 'Almost done!';
+  document.getElementById('confLead').textContent = "Here is your booking. Pay below to confirm it:";
+  document.getElementById('payTotal').textContent = '\u20B9' + total;
+  document.getElementById('payCount').textContent = n + (n === 1 ? ' session' : ' sessions');
+  document.getElementById('payBox').style.display = 'block';
+  var id = BUTTONS[n];
+  if (id) {
+    var sc = document.createElement('script');
+    sc.src = 'https://checkout.razorpay.com/v1/payment-button.js';
+    sc.setAttribute('data-payment_button_id', id);
+    sc.async = true;
+    document.getElementById('rzpForm').appendChild(sc);
+  } else {
+    document.getElementById('payMissing').style.display = 'block';
+  }
+  var msg = 'Hi PrettyLearning! I want to book.\n' +
+    'Name: ' + (p.get('name') || '') + '\n' +
+    'Tutor: ' + (p.get('tutor') || '') + '\n' +
+    'Learning: ' + (p.get('learn') || '') + '\n' +
+    'Taught in: ' + (p.get('native') || '') + '\n' +
+    'Sessions: ' + n + '\n' +
+    'Total: Rs ' + total + '\n' +
+    'Preferred time: ';
+  document.getElementById('waBtn').href = 'https://wa.me/919445338201?text=' + encodeURIComponent(msg);
+})();
+</script>
+</body>
+</html>
